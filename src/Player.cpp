@@ -4,13 +4,13 @@
 // definicje konstruktora, resetowania stanu między partiami oraz komunikacji z klasą Bot
 
 Player::Player(const std::string& name, bool isBot)
-    : name(name), isBotPlayer(isBot), bot() {} //Konstruktor ustawia początkową nazwe, bot czy nie oraz tworzy domyślny obiekt bot
+    : name(name), isBotPlayer(isBot), bot(), board(GameConfig::BOARD_SIZE, GameConfig::BOARD_SIZE) {} //Konstruktor ustawia początkową nazwe, bot czy nie oraz tworzy domyślny obiekt bot
 
 void Player::reset(const std::string& newName, bool isBot) {
     name = newName; //ustwia nazwe
     isBotPlayer = isBot; //ustawia czy bot czy nie
     bot = Bot(); // Resetuje stan i pamięć strzałów bota na nową partię
-    // TODO: board.reset();
+	board = Board(GameConfig::BOARD_SIZE, GameConfig::BOARD_SIZE); //Resetuje plansze
 }
 
 std::string Player::getName() const {
@@ -20,6 +20,14 @@ std::string Player::getName() const {
 bool Player::isBot() const {
     return isBotPlayer;
 } //zwraca aktualną wartość pola prywatnego isBotPlayer
+
+Board& Player::getBoard() {
+    return board;
+} //wersja do odczytu i zapisu, zwraca referencje do oryginalnej planszy
+
+const Board& Player::getBoard() const {
+    return board;
+} //wersja do odczytu, można podejrzeć zawartość planszy, ale nie można jej zmieniać
 
 GameConfig::Coordinates Player::getBotShot() {
     return bot.chooseShot();

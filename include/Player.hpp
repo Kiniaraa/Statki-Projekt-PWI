@@ -2,7 +2,7 @@
 #include <string>
 #include "Bot.hpp"
 #include "GameConfig.hpp"
-// #include "Board.hpp" // TODO: odkomentować, gdy pojawi się moduł planszy
+#include "Board.hpp"
 
 /*
 UWAGA! Korzystaj z metod klasy Player w silniku gry (Game), zamiast bezpośrednio odwoływać się do Bota!
@@ -22,7 +22,7 @@ private:
     std::string name; //Nazwa wyświetlana w grze
     bool isBotPlayer; //Czy steruje komputer?
     Bot bot; //Wykorzystywany jeśli linijka wyżej to true
-    // Board board; // TODO: plansza należąca do gracza
+    Board board; //plansza należąca do gracza
 
 public:
     Player(const std::string& name = "Player", bool isBot = false);
@@ -31,6 +31,10 @@ public:
     std::string getName() const; //odczytanie nazwy gracza
     bool isBot() const; //odczytanie typu gracza
 
+    //Dostęp do planszy gracza
+	Board& getBoard();
+    const Board& getBoard() const;
+    
     // Obsługa ruchów komputera (używane, gdy isBotPlayer == true)
     GameConfig::Coordinates getBotShot();
     void notifyBotResult(GameConfig::Coordinates where, GameConfig::ShotResult result);
